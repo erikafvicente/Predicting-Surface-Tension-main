@@ -91,8 +91,7 @@ Lo primero se puede conseguir con un simple GroupShuffleSplit (de scikit-learn),
   3. Agrupamos por esos clústers usando StratifiedGroupKFold.
 
 ## 4. Resumen de resultados
-
-> Metrics: **MSE · RMSE · MAE · sd · NRMSE(%) · R²**  
+> Metrics: **MSE · RMSE · MAE · sd · NRMSE(%) · WAPE(%) · R²**  
 > 🟢 Best R² per table · 🔴 Worst R² per table
 
 ---
@@ -101,33 +100,33 @@ Lo primero se puede conseguir con un simple GroupShuffleSplit (de scikit-learn),
 
 ### BUTINA
 
-| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | R² |
-|---|---:|---:|---:|---:|---:|---:|
-| MLP_PyTorch | 11.172621 | 3.342547 | 1.953643 | 3.342645 | 15.170166 | **0.9115** 🟢 |
-| XGBoost | 12.132120 | 3.483119 | 1.971473 | 3.477951 | 15.808154 | 0.9039 |
-| GradientBoosting | 12.422363 | 3.524537 | 1.960977 | 3.516391 | 15.996130 | 0.9016 |
-| SVR | 13.123600 | 3.622651 | 2.012031 | 3.614743 | 16.441419 | 0.8960 |
-| MLP | 13.593887 | 3.686989 | 2.004373 | 3.681039 | 16.733417 | 0.8923 |
-| RandomForest | 14.653414 | 3.827978 | 2.170210 | 3.817407 | 17.373296 | 0.8839 |
-| GaussianProcess | 19.079359 | 4.367993 | 2.442907 | 4.354140 | 19.824155 | 0.8489 |
-| DecisionTree | 24.764026 | 4.976347 | 3.087593 | 4.967554 | 22.585174 | 0.8038 |
-| Ridge | 28.529893 | 5.341338 | 3.687888 | 5.341507 | 24.241689 | 0.7740 |
-| LinearRegression | 28.750779 | 5.361975 | 3.695160 | 5.362161 | 24.335351 | 0.7723 🔴 |
+| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | WAPE (%) | R² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| XGBoost | 12.050613 | 3.471399 | 1.925394 | 3.461157 | 15.754963 | 8.738410 | **0.9045** 🟢 |
+| SVR | 12.704777 | 3.564376 | 1.961729 | 3.553322 | 16.176938 | 8.903317 | 0.8994 |
+| MLP | 12.798040 | 3.577435 | 2.054959 | 3.569213 | 16.236205 | 9.326441 | 0.8986 |
+| GradientBoosting | 12.997888 | 3.605258 | 1.983508 | 3.602064 | 16.362483 | 9.002163 | 0.8970 |
+| MLP_PyTorch | 14.244253 | 3.774156 | 2.347022 | 3.771377 | 17.129025 | 10.651969 | 0.8872 |
+| RandomForest | 14.714321 | 3.835925 | 2.177308 | 3.826032 | 17.409365 | 9.881725 | 0.8834 |
+| GaussianProcess | 18.446234 | 4.294908 | 2.350949 | 4.282318 | 19.492461 | 10.669794 | 0.8539 |
+| DecisionTree | 24.043317 | 4.903399 | 3.106696 | 4.896032 | 22.254098 | 14.099757 | 0.8096 |
+| Ridge | 29.414863 | 5.423547 | 3.761954 | 5.422765 | 24.614795 | 17.073644 | 0.7670 |
+| LinearRegression | 29.519215 | 5.433159 | 3.764610 | 5.432598 | 24.658418 | 17.085702 | 0.7662 🔴 |
 
 ### FAMILY
 
-| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | R² |
-|---|---:|---:|---:|---:|---:|---:|
-| XGBoost | 12.673114 | 3.559932 | 2.032720 | 3.549482 | 16.272529 | **0.8918** 🟢 |
-| RandomForest | 13.155799 | 3.627092 | 2.159858 | 3.623848 | 16.579522 | 0.8877 |
-| MLP_PyTorch | 14.108286 | 3.756100 | 2.111376 | 3.730603 | 17.169218 | 0.8796 |
-| GradientBoosting | 14.562817 | 3.816126 | 2.176133 | 3.801668 | 17.443599 | 0.8757 |
-| MLP | 15.323083 | 3.914471 | 2.188752 | 3.912758 | 17.893136 | 0.8692 |
-| GaussianProcess | 15.982873 | 3.997859 | 2.359143 | 3.995966 | 18.274303 | 0.8636 |
-| SVR | 16.394766 | 4.049045 | 2.144289 | 4.046999 | 18.508277 | 0.8601 |
-| DecisionTree | 23.626783 | 4.860739 | 3.144635 | 4.858931 | 22.218549 | 0.7983 |
-| Ridge | 32.552508 | 5.705481 | 3.751229 | 5.705417 | 26.079882 | 0.7221 |
-| LinearRegression | 33.195143 | 5.761523 | 3.744843 | 5.761313 | 26.336052 | 0.7166 🔴 |
+| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | WAPE (%) | R² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SVR | 11.238654 | 3.352410 | 1.953017 | 3.352576 | 15.325943 | 8.927286 | **0.9047** 🟢 |
+| MLP | 11.613378 | 3.407841 | 2.008038 | 3.403736 | 15.577318 | 9.178787 | 0.9009 |
+| XGBoost | 12.058789 | 3.472577 | 1.973739 | 3.458673 | 15.873227 | 9.022005 | 0.8971 |
+| RandomForest | 13.138554 | 3.624714 | 2.159050 | 3.620985 | 16.568652 | 9.869067 | 0.8878 |
+| MLP_PyTorch | 13.729300 | 3.705307 | 2.190014 | 3.678244 | 16.937043 | 10.010604 | 0.8828 |
+| GradientBoosting | 14.077828 | 3.752043 | 2.193316 | 3.741051 | 17.150675 | 10.025699 | 0.8798 |
+| GaussianProcess | 15.907978 | 3.988481 | 2.358385 | 3.988682 | 18.231436 | 10.780230 | 0.8642 |
+| DecisionTree | 24.213205 | 4.920691 | 3.153427 | 4.920442 | 22.492593 | 14.414387 | 0.7933 |
+| Ridge | 32.650807 | 5.714088 | 3.779931 | 5.713979 | 26.119229 | 17.278151 | 0.7213 |
+| LinearRegression | 33.283423 | 5.769179 | 3.770143 | 5.768972 | 26.371048 | 17.233410 | 0.7159 🔴 |
 
 ---
 
@@ -135,33 +134,33 @@ Lo primero se puede conseguir con un simple GroupShuffleSplit (de scikit-learn),
 
 ### BUTINA
 
-| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | R² |
-|---|---:|---:|---:|---:|---:|---:|
-| MLP_PyTorch | 13.226527 | 3.636829 | 2.086570 | 3.626986 | 16.505767 | **0.8952** 🟢 |
-| MLP | 14.814753 | 3.848994 | 2.167495 | 3.840811 | 17.468677 | 0.8827 |
-| XGBoost | 15.092460 | 3.884902 | 2.237017 | 3.876862 | 17.631645 | 0.8805 |
-| RandomForest | 16.050737 | 4.006337 | 2.384896 | 3.986430 | 18.182781 | 0.8729 |
-| GradientBoosting | 16.576912 | 4.071475 | 2.365504 | 4.065056 | 18.478411 | 0.8687 |
-| DecisionTree | 25.795908 | 5.078967 | 3.137712 | 5.074884 | 23.050918 | 0.7957 |
-| Ridge | 26.600284 | 5.157546 | 3.637393 | 5.156574 | 23.407549 | 0.7893 |
-| LinearRegression | 26.663289 | 5.163651 | 3.631778 | 5.163952 | 23.435254 | 0.7888 |
-| SVR | 27.757404 | 5.268530 | 3.207996 | 5.268720 | 23.911247 | 0.7801 |
-| GaussianProcess | 29.627999 | 5.443161 | 3.060249 | 5.420297 | 24.703812 | 0.7653 🔴 |
+| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | WAPE (%) | R² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MLP_PyTorch | 16.934880 | 4.115201 | 2.492514 | 4.113064 | 18.676860 | 11.312286 | **0.8659** 🟢 |
+| RandomForest | 18.318230 | 4.279980 | 2.608197 | 4.269450 | 19.424711 | 11.814622 | 0.8549 |
+| MLP | 19.315776 | 4.394972 | 2.480325 | 4.380640 | 19.946600 | 11.256966 | 0.8470 |
+| XGBoost | 19.582445 | 4.425206 | 2.564597 | 4.415981 | 20.083317 | 11.639435 | 0.8449 |
+| GradientBoosting | 19.744561 | 4.443485 | 2.520338 | 4.434959 | 20.166179 | 11.438566 | 0.8436 |
+| SVR | 20.745947 | 4.554772 | 2.843982 | 4.554248 | 20.671855 | 12.907428 | 0.8357 |
+| GaussianProcess | 26.334747 | 5.131739 | 3.084014 | 5.122934 | 23.290423 | 13.996814 | 0.7914 |
+| DecisionTree | 26.579718 | 5.155552 | 3.211378 | 5.143397 | 23.398498 | 14.574856 | 0.7895 |
+| Ridge | 29.891086 | 5.467274 | 3.882589 | 5.467549 | 24.813250 | 17.621151 | 0.7632 |
+| LinearRegression | 29.965416 | 5.474068 | 3.888122 | 5.474364 | 24.844082 | 17.646259 | 0.7626 🔴 |
 
 ### FAMILY
 
-| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | R² |
-|---|---:|---:|---:|---:|---:|---:|
-| MLP_PyTorch | 11.498182 | 3.390897 | 2.157482 | 3.371110 | 15.499867 | **0.9019** 🟢 |
-| MLP | 13.384342 | 3.658462 | 2.181232 | 3.647587 | 16.722912 | 0.8857 |
-| XGBoost | 13.737128 | 3.706363 | 2.253807 | 3.702378 | 16.941871 | 0.8827 |
-| RandomForest | 14.668975 | 3.830010 | 2.420258 | 3.828464 | 17.507062 | 0.8748 |
-| GradientBoosting | 14.738294 | 3.839049 | 2.316814 | 3.833018 | 17.548379 | 0.8742 |
-| LinearRegression | 20.465634 | 4.523896 | 3.260465 | 4.521152 | 20.678831 | 0.8253 |
-| Ridge | 20.465634 | 4.523896 | 3.260465 | 4.521152 | 20.678832 | 0.8253 |
-| DecisionTree | 22.120460 | 4.703239 | 3.094653 | 4.703369 | 21.498614 | 0.8112 |
-| GaussianProcess | 24.782497 | 4.978202 | 2.955500 | 4.965265 | 22.755476 | 0.7885 |
-| SVR | 27.548477 | 5.248664 | 3.210159 | 5.246005 | 23.991764 | 0.7648 🔴 |
+| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | WAPE (%) | R² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MLP_PyTorch | 14.214657 | 3.770233 | 2.372020 | 3.761432 | 17.233821 | 10.842557 | **0.8787** 🟢 |
+| MLP | 17.097844 | 4.134954 | 2.587851 | 4.119563 | 18.900969 | 11.829127 | 0.8541 |
+| RandomForest | 17.280474 | 4.156979 | 2.648421 | 4.156021 | 19.001646 | 12.105993 | 0.8525 |
+| SVR | 18.143919 | 4.259568 | 2.804596 | 4.249481 | 19.470582 | 12.819874 | 0.8451 |
+| XGBoost | 18.854605 | 4.342189 | 2.651780 | 4.337257 | 19.848245 | 12.121347 | 0.8391 |
+| GradientBoosting | 19.224394 | 4.384563 | 2.673978 | 4.379481 | 20.041938 | 12.222813 | 0.8359 |
+| DecisionTree | 23.995172 | 4.898487 | 3.355807 | 4.895129 | 22.391094 | 15.389471 | 0.7952 |
+| Ridge | 24.395123 | 4.939142 | 3.548054 | 4.934837 | 22.576930 | 16.218235 | 0.7918 |
+| LinearRegression | 24.427226 | 4.942391 | 3.550451 | 4.938179 | 22.591781 | 16.229192 | 0.7915 |
+| GaussianProcess | 24.515380 | 4.951301 | 3.082881 | 4.948379 | 22.632509 | 14.091921 | 0.7907 🔴 |
 
 ---
 
@@ -169,45 +168,58 @@ Lo primero se puede conseguir con un simple GroupShuffleSplit (de scikit-learn),
 
 ### BUTINA
 
-| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | R² |
-|---|---:|---:|---:|---:|---:|---:|
-| MLP | 19.384876 | 4.402826 | 2.818431 | 4.381843 | 19.982247 | **0.8465** 🟢 |
-| GradientBoosting | 19.916526 | 4.462794 | 2.883908 | 4.456376 | 20.254410 | 0.8422 |
-| XGBoost | 20.210580 | 4.495618 | 2.902629 | 4.493778 | 20.403383 | 0.8399 |
-| MLP_PyTorch | 20.713358 | 4.551193 | 2.977344 | 4.504174 | 20.655612 | 0.8359 |
-| GaussianProcess | 22.678285 | 4.762172 | 3.207619 | 4.739786 | 21.613142 | 0.8204 |
-| RandomForest | 25.699677 | 5.069485 | 3.603383 | 5.062489 | 23.007882 | 0.7964 |
-| DecisionTree | 29.704283 | 5.450164 | 3.649443 | 5.446199 | 24.735594 | 0.7647 |
-| Ridge | 30.405665 | 5.514133 | 3.909181 | 5.503500 | 25.025921 | 0.7592 |
-| LinearRegression | 61.165389 | 7.820830 | 5.580721 | 7.811435 | 35.494877 | 0.5155 🔴 |
+| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | WAPE (%) | R² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GradientBoosting | 20.156636 | 4.488961 | 2.853351 | 4.488873 | 20.376136 | 12.949946 | **0.8403** 🟢 |
+| XGBoost | 20.593396 | 4.537995 | 2.910394 | 4.538010 | 20.595711 | 13.208839 | 0.8369 |
+| SVR | 22.161183 | 4.707567 | 3.067740 | 4.704303 | 21.365314 | 13.922954 | 0.8245 |
+| MLP_PyTorch | 23.343282 | 4.831489 | 3.060053 | 4.830994 | 21.927734 | 13.888066 | 0.8151 |
+| MLP | 23.465973 | 4.844169 | 3.055016 | 4.838056 | 21.985284 | 13.865207 | 0.8141 |
+| GaussianProcess | 23.983365 | 4.897281 | 3.208992 | 4.879249 | 22.226336 | 14.564028 | 0.8100 |
+| RandomForest | 24.809263 | 4.980890 | 3.453917 | 4.979720 | 22.605793 | 15.675620 | 0.8035 |
+| Ridge | 29.085403 | 5.393088 | 3.697649 | 5.393400 | 24.476558 | 16.781798 | 0.7696 |
+| LinearRegression | 29.860616 | 5.464487 | 3.738423 | 5.464805 | 24.800600 | 16.966851 | 0.7635 |
+| DecisionTree | 31.870042 | 5.645356 | 3.726618 | 5.643873 | 25.621475 | 16.913275 | 0.7476 🔴 |
 
 ### FAMILY
 
-| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | R² |
-|---|---:|---:|---:|---:|---:|---:|
-| MLP | 16.497235 | 4.061679 | 2.709585 | 4.050823 | 18.566027 | **0.8592** 🟢 |
-| XGBoost | 17.098327 | 4.135012 | 2.835504 | 4.132859 | 18.901236 | 0.8540 |
-| GradientBoosting | 17.518400 | 4.185499 | 2.765037 | 4.173993 | 19.132010 | 0.8505 |
-| MLP_PyTorch | 19.836301 | 4.453796 | 3.045490 | 4.452758 | 20.358404 | 0.8307 |
-| GaussianProcess | 21.715518 | 4.659991 | 3.228836 | 4.659582 | 21.300926 | 0.8146 |
-| RandomForest | 22.793254 | 4.774228 | 3.415461 | 4.774309 | 21.823106 | 0.8054 |
-| DecisionTree | 26.931426 | 5.189550 | 3.528235 | 5.186095 | 23.721550 | 0.7701 |
-| Ridge | 27.787990 | 5.271432 | 3.806959 | 5.271323 | 24.095834 | 0.7628 |
-| LinearRegression | 87.125437 | 9.334101 | 6.478444 | 9.334545 | 42.666388 | 0.2563 🔴 |
+| Algorithm | MSE | RMSE | MAE | sd | NRMSE (%) | WAPE (%) | R² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| XGBoost | 17.318294 | 4.161525 | 2.830936 | 4.161314 | 19.022428 | 12.940272 | **0.8522** 🟢 |
+| GradientBoosting | 17.488526 | 4.181929 | 2.767141 | 4.174621 | 19.115691 | 12.648663 | 0.8507 |
+| SVR | 17.983322 | 4.240675 | 2.998868 | 4.239809 | 19.384221 | 13.707896 | 0.8465 |
+| MLP_PyTorch | 19.117319 | 4.372336 | 3.015211 | 4.371078 | 19.986046 | 13.782597 | 0.8368 |
+| GaussianProcess | 21.618252 | 4.649543 | 3.309174 | 4.647003 | 21.253168 | 15.126308 | 0.8155 |
+| RandomForest | 21.829858 | 4.672243 | 3.313598 | 4.670294 | 21.356931 | 15.146532 | 0.8137 |
+| MLP | 22.266570 | 4.718065 | 3.161448 | 4.721124 | 21.579184 | 14.451049 | 0.8098 |
+| Ridge | 25.015929 | 5.001593 | 3.578641 | 5.001122 | 22.862394 | 16.358051 | 0.7865 |
+| LinearRegression | 25.457868 | 5.045579 | 3.613468 | 5.044376 | 23.063457 | 16.517247 | 0.7827 |
+| DecisionTree | 26.489601 | 5.146805 | 3.603412 | 5.142758 | 23.526163 | 16.471280 | 0.7739 🔴 |
 
-Estos resultados nos demuestran que la separación usando la clasificación de Family de la base de datos es mejor. Pero antes de ir a mirar el por qué nos están produciendo NRMSE(%) tan altos, vamos a comprobar si  las predicciones hechas cumplen una ley física que dice que: la tensión superficial en la temperatura crítica debe ir a 0.
+Viendo estos resultados, podemos ver que el mejor modelo en el caso de la Contribución de Grupos es el de MLP (Multi Linear Perceptron) tanto en el caso de usar todos los atributos como cuando hacemos feature selection, lo que nos demuestra que, para obtener buenas predicciones con ese método clásico, tendremos que irnos a modelos más complejos.
+En cambio, tanto para el caso de los descriptores como el de los Fingertips de Morgan, obtenemos buenos resultados con métodos como SVR, XGBoost o GradientBoosting, siempre que hayamos hecho una selección previa de los atributos, pues en el caso de usarlos todos, vemos peores resultados que se podrían deber al exceso de atributos.
+
+También vemos que es mejor usar la clasificación de Family de la base de datos. Pero antes de ir a mirar el por qué nos están produciendo NRMSE(%) tan altos, vamos a comprobar si  las predicciones hechas cumplen una ley física que dice que: la tensión superficial en la temperatura crítica debe ir a 0.
 Esta comprobación nos permite ver que esa ley es violada por todos los modelos en varias ocasiones.
 
 ## 5. Physics-Informed ML
-Vemos que si solo aplicamos los algoritmos de ML, no coseguiremos una consistenciafísica. Necesitamos añadir constraints físicos.
-Usaremos solo la separación de los datos de Family, y los dos algoritmos que serian MLP (el de PyTorch) y XGBoost. Cogeremos también solo las cofiguraciones que salieron como mejor para cada algoritmo.
+Por lo tanto, si solo aplicamos los algoritmos de ML, no coseguiremos una consistencia física. Necesitamos añadir constraints físicos.
+Usaremos los modelos que han obtenido mejores resultados: Descriptors - XGboost para separación Butina y SVR para separación Family. Cogeremos también solo las configuraciones que salieron como mejor para cada algoritmo en vez de usar RandomSearchCV. Así veremos el efecto de la parte física únicamente.
 Lo que vamos a cambiar:
 - Forzaremos que con el aumento de Temperatura, la tensión superficial siempre debe disminuir.
 - Nos aseguraremos de que los modelos respeten el punto crítico añadiendo en el training puntos que se acerquen a la temperatura crítica.
+- La TS es una propiedad que siempre es positiva, excepto en casos que no son estudiados en este proyecto. Así que, también añadimos la limitación de que los valores no deben ser negativos.
 
 Para hacer esos cambios, lo que tendremos que hacer será:
 1. Activar funciones de monotonicidad en esos algoritmos en los cuales esa función existe, o cambiar de función como en el caso de GradientBoostingRegressor a HistGradientBoostingRegressor, o crear estrategias para forzar ese descenso con la temperatura.
 2. Añadir puntos con los valores de TC o muy cercanos a este (Tr = 0.99), y poner que el valor de ST es 0 en esos casos. No es real, pero ayuda al programa a entender la tónica.
+3. Añadir un mínimo de 0 para las predicciones, para evitar así que salgan valores negativos.
 
 ### ¿Qué vemos al aplicar esas restricciones en los algoritmos de ML?
-Si ponemos un peso alto en la colocación de las filas de valores de TC, se reducen las violaciones de la TC pero también aumenta el error del modelo.
+Lo primero es que, si usamos las mejores configuraciones, vemos que en el caso de XGBoost para la separación de Butina, no solo hay una reducción de R2, sino que hay un considerable aumento del error.
+En el caso de SVR del split de Family, el aumento del error es moderado y la dismiución de r2 es casi negligible.
+
+Lo más importante está en la disminución de las violaciones de la TC. Para valores de temperatura cuya Tr es prácticamente 1, no hay ninguna violación de la TC, y para valores de Tr de 0,95 o 0.90, las violaciones son mucho más bajas. Debemos tener en cuenta que no las podemos eliminar ya que no sabemos el valor real de nuestra TS para cada compuesto en su TC, simplemente hemos hecho una aproximación a 0.
+
+### El modelo final
+Para escoger el modelo final, lo que haremos es usar el RandomizedSerarchCV con ambos modelos para ver las mejoras, y luego escogeremos el que tenga mejores métricas y usaremos SHAP para poder explicar los resultados a los stakeholders.
