@@ -90,7 +90,28 @@ Lo primero se puede conseguir con un simple GroupShuffleSplit (de scikit-learn),
   2. Con la similaridad, podemos agrupar las moléculas en clústers usando el algoritmo de Butina.
   3. Agrupamos por esos clústers usando StratifiedGroupKFold.
 
-## 4. Resumen de resultados
+## 4. Prueba de modelos
+Siguiendo el mismo paper antes mencionado, vamos a probar una serie de modelos para poder ver cuál de ellos es mejor:
+1. Linear Regression
+2. Support Vector Regressor
+3. Decision Tree
+4. Random Forest
+5. Gaussian Process Regressor
+6. Gradient Boosting Trees
+7. XGBoost
+5. Multi-Layer Perceptron (Se prueban dos versiones, la de scikit-learn y la de Pytorch para tener un mayor control del pipeline)
+
+El paper también sugería probar Graph Neural Networks, pero debido a la complejidad, se descarta para esta primera etapa del proyecto.
+Las métricas que vamos a evaluar son:
+- Mean Squared Error (MSE): Aunque es sensible a los outliers, es una buena métrica para escoger los mejores parámetros para un modelo en RandomizedsearchCV.
+- Root Mean Squared Error (RMSE): Es transformar el MSE para que nos de el error en las unidades originales del target, así es más interpretable.
+- Mean Absolute Error (MAE): como este error está en las unidades originales y es más robusto a los outliers, es una métrica explicable y que si comparamos con RMSE, nos puede alertar de si hay outliers que nos estén subiendo los errores de MSE y RMSE.
+- Desviación standard (sd) del error: nos indica cuán disperso está el error respecto a su media. Es útil para ver si hay sesgos en nuestro modelo.
+- Normalized RMSE en porcentaje (NRMSE (%)): Normalizamos los valores de RMSE por la media de nuestro target en test. De esta manera, podemos comparar mejor este error entre ambas separaciones.
+- Weighted Absolute Percentage Error (WAPE): Se escoge este en vez del Mean Absolute Percentage Error (MAPE) ya que, al dar más peso a los errores donde el volumen real es mayor, no nos saca valores gigantes cuando los valores tienden a 0.
+- $R^2$
+
+
 > Metrics: **MSE · RMSE · MAE · sd · NRMSE(%) · WAPE(%) · R²**  
 > 🟢 Best R² per table · 🔴 Worst R² per table
 
@@ -223,3 +244,24 @@ Lo más importante está en la disminución de las violaciones de la TC. Para va
 
 ### El modelo final
 Para escoger el modelo final, lo que haremos es usar el RandomizedSerarchCV con ambos modelos para ver las mejoras, y luego escogeremos el que tenga mejores métricas y usaremos SHAP para poder explicar los resultados a los stakeholders.
+
+El mejor modelo por sus métricas es el de SVR para el split de Family. Los errores se mantienen similares a su versión sin constraints físicos:
+- RMSE = 3.46
+- MAE = 2.31
+- NRMSE = 15.81%
+- WAPE = 10.55%
+- $R^2$ = 0.90
+
+Si miramos más a fondo este modelo, vemos que hay ciertas familias químicas, donde el modelo está prediciendo valores mucho más altos de los esperados.
+Miramos qué compuestos tienen más error, y comprobamos si tienen TC (ya que algunos carecen de ella en la base de datos), qué rangos de Tr abarcan y si hay suficientes datos para cada grupo.
+Después de descartar esas posibilidades, nuestra conclusión es que necesitamos una mejor forma de agrupar los diferentes compuestos químicos. Este modelo es suficientemente bueno como prueba de concepto y demostración de que necesitamos entrar más en los modelos physics informed, y no solo intentar poner restricciones a los modelos de machine learning tradicionales. Se necesita investigar más métodos como los Graph Neural Networks, donde se crearían crafos para describir mejor el entorno químico.
+
+## 6. El modelo en producción
+
+
+
+# Conclusión
+Aunque este modelo es un buen inicio y ya nos aporta más posibilidades que lo que solía usar el personal de laboratorio, sigue siendo un modelo que no es suficientemente fiel a la química.
+
+Trabajos futuros deberán llevarnos a rutas mucho más dirigidas a la parte científica y no a la de datos, para conseguir crear modelos más fieles.
+
